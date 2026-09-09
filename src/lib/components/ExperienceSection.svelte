@@ -24,7 +24,6 @@ const experience = [
             {
                 title: 'Software Engineer - Internship',
                 dates: 'Jun 2026 - Sep 2026',
-                location: 'Seattle, Washington, United States',
                 note: 'Deployed Waystation to production serving over 35,000+ students daily, hardening the application with comprehensive error handling, internationalization, dark mode, and white-label theming.'
             },
             {
@@ -51,7 +50,6 @@ const experience = [
             {
                 title: 'MC Server Manager',
                 dates: 'Aug 2019 - Jul 2020',
-                location: 'Romania',
                 note: 'Lookover Skyblock game server and network-wide staff permissions & ranks.'
             }
         ]
