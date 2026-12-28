@@ -1,9 +1,14 @@
+<script>
+	import FloatingNav from '$lib/components/FloatingNav.svelte';
+</script>
+
 <svelte:head>
 	<title>amr</title>
 	<meta name="theme-color" content="#bcbab4" />
 </svelte:head>
 
 <main>
+	<FloatingNav />
 	<svg class="landscape" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 		<image id="valley" href="/valley.webp" width="1672" height="941" />
 		<!-- Cover the two painted birds with a strip of sky from the same height. -->
@@ -50,6 +55,7 @@
 		position: relative;
 		height: 100dvh;
 		display: grid;
+		grid-template-rows: auto 1fr;
 		place-items: center;
 		overflow: hidden;
 	}
