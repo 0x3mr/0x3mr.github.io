@@ -4,6 +4,25 @@
 </svelte:head>
 
 <main>
+	<svg class="landscape" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+		<image id="valley" href="/valley.webp" width="1672" height="941" />
+		<!-- Cover the two painted birds with a strip of sky from the same height. -->
+		<svg x="299" y="147" width="82" height="51" viewBox="390 147 82 51" overflow="hidden">
+			<use href="#valley" />
+		</svg>
+		<defs>
+			<path id="wings" d="M-17 -12h10v3h4v3h6v-3h4v-3h10v4h-6v3H7v3H4v4h-8v-4h-3v-3h-4v-3h-6z" />
+		</defs>
+		<g class="flock" fill="#fffaf0" shape-rendering="crispEdges">
+			<g transform="translate(320 162)">
+				<use class="wings" href="#wings" />
+			</g>
+			<g transform="translate(368 193) scale(.55)">
+				<use class="wings" href="#wings" />
+			</g>
+		</g>
+	</svg>
+
 	<div class="status">
 		<div class="pause" aria-hidden="true">
 			<span></span><span></span><span></span>
@@ -35,14 +54,27 @@
 		overflow: hidden;
 	}
 
-	main::before {
-		content: '';
+	.landscape {
 		position: absolute;
 		inset: 0;
-		background: url('/valley.webp') center / cover;
+		width: 100%;
+		height: 100%;
 		filter: saturate(0.18);
 		opacity: 0.2;
 		mask-image: radial-gradient(ellipse 53% 42% at center, transparent 12%, black 100%);
+	}
+
+	/* Keep the flock in the visible sky when the valley is cropped. */
+	@media (aspect-ratio < 3/2) {
+		.flock {
+			transform: translateX(270px);
+		}
+	}
+
+	@media (orientation: portrait) {
+		.flock {
+			transform: translateX(400px);
+		}
 	}
 
 	.status {
@@ -101,6 +133,30 @@
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
+		.flock {
+			animation: glide 22s ease-in-out infinite alternate;
+		}
+
+		.wings {
+			animation: flap 5s steps(4) infinite;
+		}
+
+		.flock g:last-child .wings {
+			animation-duration: 4.3s;
+			animation-delay: -1.2s;
+		}
+
+		@keyframes glide {
+			from { translate: -25px 0; }
+			50% { translate: 30px -18px; }
+			to { translate: 85px 3px; }
+		}
+
+		@keyframes flap {
+			0%, 28%, 56%, 100% { transform: scaleY(1); }
+			14%, 42% { transform: scaleY(-0.6); }
+		}
+
 		span {
 			animation: fade 4s ease-in-out infinite;
 		}
