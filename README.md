@@ -1,20 +1,15 @@
-# 0x3mr.github.io
+<p align="center">
+  <a href="https://0x3mr.github.io/"><img src="static/asleep.png" width="180" height="60" alt="A sleepy black cat"></a>
+</p>
 
-my personal site. built with SvelteKit.
+<p align="center">
+  <samp>out of service for a bit.</samp>
+</p>
 
-## dev
+<p align="center">
+  <samp>the birds are still up, though.</samp>
+</p>
 
-```bash
-npm install
-npm run dev
-```
-
-## structure
-
-- `src/routes` — pages
-- `src/lib/components` — sections (hero, experience, projects, work, likes/dislikes)
-- `src/lib/work` — media for the previous work gallery
-- `src/lib/posts` — blog posts
-- `src/lib/imgs` — misc images (project covers, etc.)
-
-that's it.
+<p align="center">
+  <samp><a href="https://0x3mr.github.io/old">old site</a></samp>
+</p>
