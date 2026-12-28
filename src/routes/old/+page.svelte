@@ -11,13 +11,13 @@
 	import parkourRemakeImg from '$lib/imgs/Zewail Parkour Event.png';
 	import waystationImg from '$lib/work/Waystation/Waystation live on the campus of University of California, San Diego | August 27th, 2026.jpg';
 
-	import { posts } from '$lib/posts.js';
+	import { posts, postLink } from '$lib/posts.js';
 
 	const latest = posts.slice(0, 5);
 
 	/** @param {string} dateStr */
 	function formatMonth(dateStr) {
-		return new Date(dateStr).toLocaleDateString('en-US', { month: 'short' });
+		return new Date(dateStr).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short' });
 	}
 
 	// Rotating word in the headline — cycles through a few verbs with a
@@ -142,7 +142,7 @@ projects={[
 		<ol class="index-list">
 			{#each latest as post, i}
 				<li>
-					<a href="/old/blog/{post.slug}">
+					<a {...postLink(post)}>
 						<span class="index">{String(i + 1).padStart(2, '0')}</span>
 						<span class="index-title">{post.title}</span>
 						<span class="index-date">{formatMonth(post.date)}</span>
@@ -160,12 +160,7 @@ projects={[
 
 <style>
 	.hero {
-		width: 100vw;
 		position: relative;
-		left: 50%;
-		right: 50%;
-		margin-left: -50vw;
-		margin-right: -50vw;
 		padding: var(--space-5) var(--space-2) var(--space-4);
 		display: flex;
 		flex-direction: column;
@@ -176,6 +171,7 @@ projects={[
 	}
 
 	.hero-content {
+		max-width: 100%;
 		position: relative;
 		z-index: 1;
 		display: flex;
@@ -245,6 +241,7 @@ projects={[
 	}
 
 	.latest-head {
+		flex-wrap: wrap;
 		display: flex;
 		align-items: center;
 		gap: var(--space-2);
@@ -348,7 +345,102 @@ projects={[
 		flex-shrink: 0;
 	}
 
+	/* The browser's default figure margins push tiles outside their columns. */
+	:global(.work .grid .tile) {
+		margin-inline: 0;
+		margin-top: 0;
+		vertical-align: top;
+	}
+
+	:global(.work .grid) {
+		column-width: 14rem;
+	}
+
+	:global(.lightbox .lightbox-close) {
+		z-index: 1;
+	}
+
+	:global(.lightbox .lightbox-inner) {
+		min-width: 0;
+	}
+
+	:global(.lightbox .lightbox-inner :is(img, video)) {
+		max-height: min(88dvh, 100dvh - 4rem);
+	}
+
+	:global(.notable .body) {
+		min-width: 0;
+	}
+
+	@media (max-width: 720px) {
+		:global(.notable .inner),
+		:global(.feels .inner),
+		:global(.work .inner) {
+			padding-inline: clamp(1rem, 4vw, var(--space-3));
+		}
+
+		:global(.notable .body) {
+			padding: clamp(1rem, 5vw, var(--space-3));
+		}
+
+		:global(.notable .card) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		:global(.experience .role-top) {
+			flex-wrap: wrap;
+		}
+
+		:global(.experience .role-dates) {
+			white-space: normal;
+		}
+	}
+
+	@media (max-width: 300px) {
+		h1 {
+			font-size: 12vw;
+		}
+
+		.elsewhere {
+			display: grid;
+			gap: var(--space-1);
+		}
+
+		.sep {
+			display: none;
+		}
+	}
+
 	@media (max-width: 480px) {
+		:global(.notable .head),
+		:global(.feels .head) {
+			flex-wrap: wrap;
+			gap: var(--space-1);
+		}
+
+		:global(.notable .stamp),
+		:global(.feels .stamp),
+		.chip {
+			flex-shrink: 1;
+			max-width: 100%;
+		}
+
+		:global(.work .group-title) {
+			display: grid;
+			grid-template-columns: auto 1fr;
+			align-items: center;
+			font-size: clamp(1.15rem, 6vw, 1.6rem);
+		}
+
+		:global(.work .group-title span) {
+			grid-column: 2;
+			margin-left: 0;
+		}
+
+		.sep {
+			margin-inline: 0.3rem;
+		}
+
 		.hero {
 			padding-top: var(--space-4);
 			gap: var(--space-2);

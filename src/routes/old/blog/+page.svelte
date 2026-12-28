@@ -1,9 +1,10 @@
 <script>
-	import { posts } from '$lib/posts.js';
+	import { posts, postLink } from '$lib/posts.js';
 
 	/** @param {string} dateStr */
 	function formatDate(dateStr) {
 		return new Date(dateStr).toLocaleDateString('en-US', {
+			timeZone: 'UTC',
 			month: 'short',
 			day: 'numeric',
 			year: 'numeric'
@@ -22,7 +23,7 @@
 <ul class="post-list">
 	{#each posts as post}
 		<li>
-			<a class="ink-link title" href="/old/blog/{post.slug}">{post.title}</a>
+			<a class="ink-link title" {...postLink(post)}>{post.title}</a>
 			<time datetime={post.date}>{formatDate(post.date)}</time>
 			{#if post.excerpt}
 				<p class="excerpt">{post.excerpt}</p>

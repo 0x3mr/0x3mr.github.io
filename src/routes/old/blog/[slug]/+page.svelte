@@ -11,6 +11,7 @@
 	<h1>{data.meta.title}</h1>
 	<time datetime={data.meta.date}>
 		{new Date(data.meta.date).toLocaleDateString('en-US', {
+			timeZone: 'UTC',
 			month: 'long',
 			day: 'numeric',
 			year: 'numeric'
@@ -53,6 +54,22 @@
 
 	.prose {
 		margin-top: var(--space-3);
+	}
+
+	.prose :global(img),
+	.prose :global(video) {
+		max-width: 100%;
+		height: auto;
+	}
+
+	.prose :global(pre),
+	.prose :global(table) {
+		max-width: 100%;
+		overflow-x: auto;
+	}
+
+	.prose :global(table) {
+		display: block;
 	}
 
 	.prose :global(p) {

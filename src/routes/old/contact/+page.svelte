@@ -70,7 +70,8 @@
 	}
 
 	.contact h1 {
-		font-size: 2.3rem;
+		font-size: clamp(1.8rem, 7vw, 2.3rem);
+		text-wrap: balance;
 	}
 
 	.split {
@@ -100,7 +101,7 @@
 		margin: 0;
 		font-family: var(--font-display);
 		font-size: 1.15rem;
-		white-space: nowrap;
+		overflow-wrap: anywhere;
 	}
 
 	.send-button {
@@ -165,7 +166,11 @@
 		color: var(--ink-soft);
 	}
 
-	@media (max-width: 480px) {
+	@media (max-width: 600px) {
+		.pane {
+			max-width: 100%;
+		}
+
 		.split {
 			flex-direction: column;
 			align-items: center;
