@@ -1,8 +1,8 @@
 <script>
 	const links = [
-		{ href: '/', label: 'home' },
-		{ href: '/blog', label: 'blog' },
-		{ href: '/contact', label: 'contact' }
+		{ href: '/old', label: 'home' },
+		{ href: '/old/blog', label: 'blog' },
+		{ href: '/old/contact', label: 'contact' }
 	];
 </script>
 

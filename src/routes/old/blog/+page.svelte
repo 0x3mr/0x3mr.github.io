@@ -22,7 +22,7 @@
 <ul class="post-list">
 	{#each posts as post}
 		<li>
-			<a class="ink-link title" href="/blog/{post.slug}">{post.title}</a>
+			<a class="ink-link title" href="/old/blog/{post.slug}">{post.title}</a>
 			<time datetime={post.date}>{formatDate(post.date)}</time>
 			{#if post.excerpt}
 				<p class="excerpt">{post.excerpt}</p>

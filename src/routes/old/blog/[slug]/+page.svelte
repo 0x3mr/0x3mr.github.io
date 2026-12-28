@@ -7,7 +7,7 @@
 </svelte:head>
 
 <article class="post">
-	<a class="ink-link back" href="/blog">← all posts</a>
+	<a class="ink-link back" href="/old/blog">← all posts</a>
 	<h1>{data.meta.title}</h1>
 	<time datetime={data.meta.date}>
 		{new Date(data.meta.date).toLocaleDateString('en-US', {
